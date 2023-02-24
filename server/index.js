@@ -16,6 +16,7 @@ app.get('/', (req, res) => {
 });
 
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/flight", require("./routes/flight"));
 
 app.listen(port, () => {
     console.log(`Server is running on port ${port}...`);
