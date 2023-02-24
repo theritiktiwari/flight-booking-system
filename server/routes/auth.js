@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const jwt = require('jsonwebtoken');
-const argon2 = require('argon2');
+const CryptoJS = require('crypto-js');
 const { body, validationResult } = require('express-validator');
 const { v4: uuidv4 } = require('uuid');
 
@@ -41,13 +41,11 @@ router.post("/newuser", [
                 message: "Password does not match."
             });
 
-        const hashPass = await argon2.hash(password);
-
         // Send value in Database
         const user = await User.create({
             name,
             email,
-            password: hashPass
+            password: CryptoJS.AES.encrypt(password, process.env.CRYPTOJS_SECRET_KEY).toString()
         });
 
         // If user created successfully, then send a mail to user
@@ -169,8 +167,9 @@ router.post('/login', [
         }
 
         // Check if the password is correct or not
-        const passwordCompare = await argon2.verify(user.password, password);
-        if (!passwordCompare) {
+        let pass = CryptoJS.AES.decrypt(user.password, process.env.CRYPTOJS_SECRET_KEY);
+        let decryptedPassword = pass.toString(CryptoJS.enc.Utf8);
+        if (password !== decryptedPassword) {
             return res.status(400).json({
                 type: "error",
                 message: "Invalid Credentials."
@@ -295,9 +294,7 @@ router.put('/reset', async (req, res) => {
                 message: "Could not reset password."
             });
 
-        const hashPass = password && await argon2.hash(password);
-
-        user.password = hashPass;
+        user.password = CryptoJS.AES.encrypt(password, process.env.CRYPTOJS_SECRET_KEY).toString();
         user.passwordResetCode = null;
         await user.save();
 
@@ -412,7 +409,7 @@ router.put('/update/:id', fetchUser, async (req, res) => {
                 message: "Password should be more than 8 characters."
             });
 
-        const hashPass = password && await argon2.hash(password);
+        const hashPass = CryptoJS.AES.encrypt(password, process.env.CRYPTOJS_SECRET_KEY).toString();
 
         const existingUser = await User.findById(req.params.id);
         if (!existingUser)
