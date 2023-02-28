@@ -3,7 +3,7 @@ let xml2json = require('xml2json');
 const axios = require("axios");
 const router = express.Router();
 
-router.get("/", async (req, res) => {
+router.post("/", async (req, res) => {
     const { from, to, date } = req.body;
 
     try {
