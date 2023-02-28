@@ -12,6 +12,7 @@ const port = process.env.PORT || 5000;
 connectDB();
 
 app.get('/', (req, res) => {
+    res.set('Access-Control-Allow-Origin', 'http://localhost:3000', 'https://lets-fly.vercel.app')
     res.send('Aviation Management System');
 });
 
