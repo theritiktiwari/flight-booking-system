@@ -250,11 +250,7 @@ export default function Home({ tst }) {
                 arrangement, like request for tour quotes, visa assistance for
                 UAE, destinations for special events.
               </p>
-              <a
-                className="more wow fadeIn style-uppercase style-regular layout-margin-vert-bottom"
-                href=""
-              >Learn more</a
-              >
+              <Link className="more wow fadeIn style-uppercase style-regular layout-margin-vert-bottom" href="/">Learn more</Link>
             </div>
             <div className="layer-footer wow fadeIn">
               <a className="layer-scroll style-uppercase style-pink style-bolder style-small">OUR EFFORT</a>
@@ -370,11 +366,7 @@ export default function Home({ tst }) {
               </section>
 
               <article className="layout-contain style-center">
-                <a
-                  className="more style-uppercase style-regular style-center wow fadeIn"
-                  href="/"
-                >Learn More.</a
-                >
+                <Link className="more style-uppercase style-regular style-center wow fadeIn" href="/">Learn More.</Link>
               </article>
             </section>
             <div className="layer-footer wow fadeIn">
