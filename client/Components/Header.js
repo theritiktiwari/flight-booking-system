@@ -9,10 +9,9 @@ const Header = () => {
                     <article className="navbar-layout">
                         <section className="navbar-main">
                             <ul className="navbar-list">
-                                <Link href='/'><li className="navbar-link style-uppercase"><a>About Us</a></li></Link>
-                                <Link href='/'><li className="navbar-link style-uppercase"><a>Our Services</a></li></Link>
-                                {/* <Link href='/'><li className="navbar-link style-uppercase">Portfolio</li></Link>
-                                <Link href='/'><li className="navbar-link style-uppercase">Contacts</li></Link> */}
+                                <Link href='/' legacyBehavior><li className="navbar-link style-uppercase"><a>Book Flight</a></li></Link>
+                                <Link href='/boarding' legacyBehavior><li className="navbar-link style-uppercase"><a>Check-In</a></li></Link>
+                                <Link href='/' legacyBehavior><li className="navbar-link style-uppercase"><a>Login</a></li></Link>
                             </ul>
                         </section>
                     </article>
@@ -22,10 +21,9 @@ const Header = () => {
                     <article className="navbar-layout">
                         <section className="navbar-main">
                             <ul className="navbar-list">
-                                <Link href='/'><li className="navbar-link style-uppercase"><a>About Us</a></li></Link>
-                                <Link href="/"><li className="navbar-link style-uppercase"><a>Our Services</a></li></Link>
-                                {/* <Link href='/'><li className="navbar-link style-uppercase">Portfolio</li></Link>
-                                <Link href='/'><li className="navbar-link style-uppercase">Contacts</li></Link> */}
+                                <Link href='/' legacyBehavior><li className="navbar-link style-uppercase"><a>Book Flight</a></li></Link>
+                                <Link href="/boarding" legacyBehavior><li className="navbar-link style-uppercase"><a>Check-In</a></li></Link>
+                                <Link href="/" legacyBehavior><li className="navbar-link style-uppercase"><a>Login</a></li></Link>
                             </ul>
                         </section>
                         <section className="navbar-foot">
