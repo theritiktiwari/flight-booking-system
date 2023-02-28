@@ -9,7 +9,7 @@ const Header = () => {
                     <article className="navbar-layout">
                         <section className="navbar-main">
                             <ul className="navbar-list">
-                                <Link href='/' legacyBehavior><li className="navbar-link style-uppercase"><a>Book Flight</a></li></Link>
+                                <Link href='/search' legacyBehavior><li className="navbar-link style-uppercase"><a>Book Flight</a></li></Link>
                                 <Link href='/boarding' legacyBehavior><li className="navbar-link style-uppercase"><a>Check-In</a></li></Link>
                                 <Link href='/' legacyBehavior><li className="navbar-link style-uppercase"><a>Login</a></li></Link>
                             </ul>
@@ -21,9 +21,9 @@ const Header = () => {
                     <article className="navbar-layout">
                         <section className="navbar-main">
                             <ul className="navbar-list">
-                                <Link href='/' legacyBehavior><li className="navbar-link style-uppercase"><a>Book Flight</a></li></Link>
-                                <Link href="/boarding" legacyBehavior><li className="navbar-link style-uppercase"><a>Check-In</a></li></Link>
-                                <Link href="/" legacyBehavior><li className="navbar-link style-uppercase"><a>Login</a></li></Link>
+                                <Link href='/search' legacyBehavior><li className="navbar-link style-uppercase"><a>Book Flight</a></li></Link>
+                                <Link href='/boarding' legacyBehavior><li className="navbar-link style-uppercase"><a>Check-In</a></li></Link>
+                                <Link href='/' legacyBehavior><li className="navbar-link style-uppercase"><a>Login</a></li></Link>
                             </ul>
                         </section>
                         <section className="navbar-foot">
