@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 const Contact = ({ tst }) => {
+    const [loading, setLoading] = useState(false);
     const contact_us = async (e) => {
         e.preventDefault();
         const name = e.target.name.value;
@@ -8,6 +9,7 @@ const Contact = ({ tst }) => {
         const subject = e.target.subject.value;
         const message = e.target.message.value;
 
+        setLoading(true);
         const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/contact/create`, {
             method: 'POST',
             headers: {
@@ -23,6 +25,7 @@ const Contact = ({ tst }) => {
             e.target.subject.value = '';
             e.target.message.value = '';
         }
+        setLoading(false);
     }
     return (
         <>
@@ -50,9 +53,7 @@ const Contact = ({ tst }) => {
                         <label htmlFor="message">Message *</label>
                     </fieldset>
                     <fieldset className="style-center layout-col-12 wow fadeIn">
-                        <button type="submit" className="more style-uppercase">
-                            Submit
-                        </button>
+                        <button type="submit" className={`more style-uppercase ${loading && "btn-disabled"}`}>{loading ? "Processing..." : "Submit"}</button>
                     </fieldset>
                 </form>
             </article>
