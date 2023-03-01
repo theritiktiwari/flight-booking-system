@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import styles from "@/styles/Register.module.scss";
-import Link from "next/link";
 import Head from "next/head";
+import Link from 'next/link';
+import { FaCaretLeft } from 'react-icons/fa';
 
 const Register = ({ tst, siteName, router }) => {
+    const [loading, setLoading] = useState(false);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const name = e.target.name.value;
@@ -56,6 +59,11 @@ const Register = ({ tst, siteName, router }) => {
             <Head>
                 <title>{`Register | ${siteName}`}</title>
             </Head>
+
+            <div className="back-to-home">
+                <Link href={"/"} legacyBehavior><a><FaCaretLeft /> HOME</a></Link>
+            </div>
+
             <div className={styles.form_wrap}>
                 <div className={styles.form}>
                     <p>Register</p>
@@ -86,7 +94,7 @@ const Register = ({ tst, siteName, router }) => {
                             name="confirmPassword"
                             placeholder="Confirm Password"
                         />
-                        <button className={styles.button}>Register</button>
+                        <button className={`${styles.button} ${loading && "btn-disabled"}`}>{loading ? "Processing..." : "Register"}</button>
                     </form>
                     <p>Already a member? <Link href={"/auth/login"}>Login</Link></p>
                 </div>

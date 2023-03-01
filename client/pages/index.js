@@ -7,7 +7,7 @@ if (typeof window !== "undefined") {
   window.$ = window.jQuery = require("jquery");
 }
 
-export default function Home({ tst }) {
+export default function Home({ tst, key, auth, logout }) {
 
   useEffect(() => {
     var view = "body";
@@ -206,7 +206,7 @@ export default function Home({ tst }) {
 
   return (
     <>
-      <Header />
+      <Header auth={auth} logout={logout} />
       <main className="main">
         <section className="layout layout-enlarge layer layer-intro scroll-snap">
           <article className="layout-contain layout-contain-large">
