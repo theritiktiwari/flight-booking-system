@@ -1,0 +1,98 @@
+import React from "react";
+import styles from "@/styles/Register.module.scss";
+import Link from "next/link";
+import Head from "next/head";
+
+const Register = ({ tst, siteName, router }) => {
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const name = e.target.name.value;
+        const email = e.target.email.value;
+        const password = e.target.password.value;
+        const confirmPassword = e.target.confirmPassword.value;
+
+        if (!name || !email || !password || !confirmPassword) {
+            tst("Please fill all the fields", "error");
+        }
+
+        if (password !== confirmPassword) {
+            tst("Passwords do not match", "error");
+        }
+
+        const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/newuser`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                confirmPassword,
+                verification_url: `${process.env.NEXT_PUBLIC_WEBSITE_URL}/auth/verify`,
+            }),
+        });
+
+        const res = await req.json();
+
+        if (res.type === "success") {
+            tst(res.message, "success");
+            setTimeout(() => {
+                router.push("/auth/login");
+            }, 2000);
+        } else {
+            if (Array.isArray(res.message)) {
+                (res.message).forEach(error => {
+                    tst(error.msg, "error");
+                });
+            } else {
+                tst(res.message, "error");
+            }
+        }
+    }
+
+    return (
+        <>
+            <Head>
+                <title>{`Register | ${siteName}`}</title>
+            </Head>
+            <div className={styles.form_wrap}>
+                <div className={styles.form}>
+                    <p>Register</p>
+                    <form className={styles.login} onSubmit={handleSubmit}>
+                        <input
+                            className={styles.input}
+                            type="text"
+                            name="name"
+                            placeholder="Name"
+                        />
+                        <input
+                            className={styles.input}
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+                        />
+                        <input
+                            className={styles.input}
+                            type="password"
+                            name="password"
+                            placeholder="Password"
+                        />
+
+                        <input
+                            className={styles.input}
+                            type="password"
+                            name="confirmPassword"
+                            placeholder="Confirm Password"
+                        />
+                        <button className={styles.button}>Register</button>
+                    </form>
+                    <p>Already a member? <Link href={"/auth/login"}>Login</Link></p>
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default Register;
