@@ -1,10 +1,11 @@
 import React from "react";
-// import BoardingPass from "../Components/BoardingPass";
 import LoginForm from "@/Components/LoginForm";
+import SignUpForm from "@/Components/SignUpForm";
 const test = () => {
   return (
     <div>
-      <LoginForm />
+      <SignUpForm />
+      {/* <LoginForm /> */}
     </div>
   );
 };
