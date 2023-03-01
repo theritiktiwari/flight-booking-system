@@ -1,10 +1,12 @@
 import '@/styles/globals.scss'
 import Head from 'next/head'
+import { useRouter } from 'next/router';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 export default function App({ Component, pageProps }) {
   const siteName = "Let's Fly";
+  const router = useRouter();
 
   // Function for notifications
   const tst = (msg, type) => {
@@ -46,6 +48,6 @@ export default function App({ Component, pageProps }) {
       theme="dark"
     />
 
-    <Component {...pageProps} tst={tst} siteName={siteName} />
+    <Component {...pageProps} tst={tst} siteName={siteName} router={router} />
   </>)
 }
