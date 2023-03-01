@@ -1,9 +1,17 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import styles from "@/styles/Login.module.scss";
-import Link from "next/link";
 import Head from "next/head";
+import Link from 'next/link';
+import { FaCaretLeft } from 'react-icons/fa';
 
 function Login({ tst, siteName, router }) {
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (document.cookie.includes("aviation-user") && document.cookie.split("aviation-user=")[1].split(";")[0].length > 0)
+            router.push("/");
+    }, [router]);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const email = e.target.email.value;
@@ -48,6 +56,11 @@ function Login({ tst, siteName, router }) {
             <Head>
                 <title>{`Login | ${siteName}`}</title>
             </Head>
+
+            <div className="back-to-home">
+                <Link href={"/"} legacyBehavior><a><FaCaretLeft /> HOME</a></Link>
+            </div>
+
             <div className={styles.form_wrap}>
                 <div className={styles.form}>
                     <p>Welcome</p>
@@ -64,9 +77,10 @@ function Login({ tst, siteName, router }) {
                             name="password"
                             placeholder="Password"
                         />
-                        <button className={styles.button}>Login</button>
+                        <button className={`${styles.button} ${loading && "btn-disabled"}`}>{loading ? "Processing..." : "Login"}</button>
                     </form>
                     <p>Not a member? <Link href={"/auth/register"}>Register</Link></p>
+                    <Link href={"/auth/reset"}>Forgot Password ?</Link>
                 </div>
             </div>
         </>
