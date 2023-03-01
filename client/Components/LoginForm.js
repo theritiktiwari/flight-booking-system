@@ -10,17 +10,17 @@ function LoginForm() {
           <input
             className={styles.input}
             type="text"
-            placeholder="email"
+            placeholder="Email"
             required
             pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
           />
           <input
             className={styles.input}
             type="password"
-            placeholder="password"
+            placeholder="Password"
             required
           />
-          <button className={styles.button}>login</button>
+          <button className={styles.button}>Login</button>
         </form>
       </div>
     </div>
