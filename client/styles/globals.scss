@@ -166,6 +166,14 @@ img {
   width: 100%;
 }
 
+.text-justify{
+  text-align: justify !important;
+}
+
+.link{
+  text-decoration: none !important;
+}
+
 /* -- (Creates an image with a cool parralax effect) -- */
 [data-src] {
   background-attachment: fixed;

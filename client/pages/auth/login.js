@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import styles from "@/styles/Login.module.scss";
 import Head from "next/head";
 import Link from 'next/link';
+import axios from "axios";
 import { FaCaretLeft } from 'react-icons/fa';
 
 function Login({ tst, siteName, router }) {
@@ -20,20 +21,20 @@ function Login({ tst, siteName, router }) {
         if (!email || !password) {
             tst("Please fill all the fields", "error");
         }
-
+        setLoading(true);
         const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
+                "Content-Type": "application/json"
             },
             body: JSON.stringify({
                 email,
                 password
-            }),
+            })
         });
 
         const res = await req.json();
-
+        setLoading(false);
         if (res.type === "success") {
             tst(res.message, "success");
             document.cookie = `aviation-user=${res.data}; path=/; expires=${new Date(Date.now() + 86400000)};`;
