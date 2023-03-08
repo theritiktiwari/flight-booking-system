@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import Script from 'next/script';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import Loader from '@/Components/Loader';
 
 export default function App({ Component, pageProps }) {
   const siteName = "Let's Fly";
@@ -120,7 +121,6 @@ export default function App({ Component, pageProps }) {
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="icon" href="/favicon.ico" />
     </Head>
-    <Script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossOrigin="anonymous" />
     <ToastContainer
       position="bottom-right"
       autoClose={3000}
@@ -135,7 +135,7 @@ export default function App({ Component, pageProps }) {
     />
 
     {((error.length !== 0) && (msg.length !== 0)) ? <Error type={error} msg={msg} /> :
-      !loader && <>
+      loader ? <Loader /> : <>
         <Component {...pageProps} siteName={siteName} key={key} auth={auth} router={router} tst={tst} logout={logout} />
       </>}
   </>)

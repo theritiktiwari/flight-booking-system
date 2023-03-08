@@ -19,6 +19,7 @@ const Header = ({ logout, auth }) => {
                                 {!auth.token && <Link href='/auth/login' legacyBehavior><li className="navbar-link style-uppercase"><a>Login</a></li></Link>}
 
                                 {auth.token && <>
+                                    {auth.user.role === "admin" && <Link href='/admin' legacyBehavior><li className="navbar-link style-uppercase"><a>Admin View</a></li></Link>}
                                     <Link href='/list' legacyBehavior><li className="navbar-link style-uppercase"><a>Welcome, {getFirstName(auth.user.name)}</a></li></Link>
                                     <li onClick={logout} className="navbar-link style-uppercase"><a className='text-danger'>Logout</a></li>
                                 </>}
@@ -36,6 +37,7 @@ const Header = ({ logout, auth }) => {
                                 {!auth.token && <Link href='/auth/login' legacyBehavior><li className="navbar-link style-uppercase"><a>Login</a></li></Link>}
 
                                 {auth.token && <>
+                                    {auth.user.role === "admin" && <Link href='/admin' legacyBehavior><li className="navbar-link style-uppercase"><a>Admin View</a></li></Link>}
                                     <Link href='/list' legacyBehavior><li className="navbar-link style-uppercase"><a>Welcome, {getFirstName(auth.user.name)}</a></li></Link>
                                     <li onClick={logout} className="navbar-link style-uppercase"><a className='text-danger'>Logout</a></li>
                                 </>}

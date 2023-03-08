@@ -245,10 +245,8 @@ export default function Home({ tst, key, auth, logout }) {
               </h3>
             </div>
             <div className="layer-content">
-              <p className="layout-margin-horz-dull wow fadeIn">
-                We give our clients a simple approach for making travel
-                arrangement, like request for tour quotes, visa assistance for
-                UAE, destinations for special events.
+              <p className="layout-margin-horz-dull wow fadeIn text-justify">
+                Welcome to Let&apos;s Fly, your one-stop destination for hassle-free air travel bookings. At Let&apos;s Fly, we understand the importance of seamless travel experiences and strive to make your journey as comfortable as possible. Our user-friendly platform enables you to search, compare and book flights with ease, allowing you to focus on what really matters - your travel plans.
               </p>
               <Link className="more wow fadeIn style-uppercase style-regular layout-margin-vert-bottom" href="/">Learn more</Link>
             </div>
@@ -274,7 +272,7 @@ export default function Home({ tst, key, auth, logout }) {
                     <h1 className="style-center">
                       <i className="mi icons">place</i>
                     </h1>
-                    <h3 className="style-center">55</h3>
+                    <h3 className="style-center">69+</h3>
                     <h6
                       className="style-center style-small style-uppercase style-pink style-bold"
                     >
@@ -287,7 +285,7 @@ export default function Home({ tst, key, auth, logout }) {
                     <h1 className="style-center">
                       <i className="mi icons">supervisor_account</i>
                     </h1>
-                    <h3 className="style-center">95</h3>
+                    <h3 className="style-center">100+</h3>
                     <h6
                       className="style-center style-small style-uppercase style-pink style-bold"
                     >
@@ -300,7 +298,7 @@ export default function Home({ tst, key, auth, logout }) {
                     <h1 className="style-center">
                       <i className="mi icons">payment</i>
                     </h1>
-                    <h3 className="style-center">$100,000</h3>
+                    <h3 className="style-center">₹10,000+</h3>
                     <h6
                       className="style-center style-small style-uppercase style-pink style-bold"
                     >
@@ -331,7 +329,17 @@ export default function Home({ tst, key, auth, logout }) {
               </h3>
               <section className="layout-row">
                 <section
-                  className="layout-col-4 layout-padding-vert-bottom-large wow fadeIn service-card"
+                  className="layout-col-4 layout-padding-vert-bottom-large wow fadeIn service-card text-justify"
+                >
+                  <h1 className="style-center">
+                    <i className="mi icons">account_balance_wallet</i>
+                  </h1>
+                  <span className="style-pink style-bolder style-larger style-fancy"
+                  >W</span
+                  >e provide competitive pricing for flights, ensuring that our customers get the best deals and offers for their desired destination.
+                </section>
+                <section
+                  className="layout-col-4 layout-padding-vert-bottom-large wow fadeIn service-card text-justify"
                 >
                   <h1 className="style-center">
                     <i className="mi icons">format_quote</i>
@@ -342,19 +350,7 @@ export default function Home({ tst, key, auth, logout }) {
                   helps our clients get from here to there with ease.
                 </section>
                 <section
-                  className="layout-col-4 layout-padding-vert-bottom-large wow fadeIn service-card"
-                >
-                  <h1 className="style-center">
-                    <i className="mi icons">account_balance_wallet</i>
-                  </h1>
-                  <span className="style-pink style-bolder style-larger style-fancy"
-                  >W</span
-                  >e provide high quality service in the form of visa assistance
-                  for UAE which helps our clients travel without the worry of high
-                  cost.
-                </section>
-                <section
-                  className="layout-col-4 layout-padding-vert-bottom-large wow fadeIn service-card"
+                  className="layout-col-4 layout-padding-vert-bottom-large wow fadeIn service-card text-justify"
                 >
                   <h1 className="style-center"><i className="mi icons">place</i></h1>
                   <span className="style-pink style-bolder style-larger style-fancy"
@@ -419,11 +415,11 @@ export default function Home({ tst, key, auth, logout }) {
                 <section className="layout-row">
                   <section className="layout-col-6 wow fadeIn">
                     <span className="footer-type">Phone</span>
-                    <div className="footer-content">901-657-2779</div>
+                    <div className="footer-content">987-654-3210</div>
                   </section>
                   <section className="layout-col-6 wow fadeIn">
                     <span className="footer-type">Email</span>
-                    <div className="footer-content">letstravel@travel.com</div>
+                    <div className="footer-content">theritiktiwari@gmail.com</div>
                   </section>
                 </section>
 
@@ -431,7 +427,7 @@ export default function Home({ tst, key, auth, logout }) {
                   <section className="layout-col-6 wow fadeIn">
                     <span className="footer-type">Address</span>
                     <div className="footer-content">
-                      9901 Alabama 5, Brent, AL 35034, USA
+                      34, Nehru Nagar, Sector 45, New Delhi, 110001, India
                     </div>
                   </section>
                   <section className="layout-col-6 wow fadeIn">
