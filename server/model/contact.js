@@ -17,7 +17,11 @@ const contactSchema = new Schema({
     },
     message: {
         type: String,
-        default: "user"
+        required: true
+    },
+    status:{
+        type: String,
+        default: "pending"
     },
     timestamp: {
         type: Date,

@@ -105,7 +105,53 @@ router.post('/:id', fetchUser, async (req, res) => {
     }
 });
 
-// ROUTE 4 - Delete the contact details with endpoint (DELETE : '/contact/:id')
+// ROUTE 4 - Update the contact status with endpoint (PUT : '/contact/:id')
+router.put('/:id', fetchUser, async (req, res) => {
+    try {
+        if (req.user.role !== "admin")
+            return res.status(401).json({
+                type: "error",
+                message: "You are not authorized to perform this action."
+            });
+
+        const existingData = await Contact.findById(req.params.id);
+        if (!existingData)
+            return res.status(404).json({
+                type: "error",
+                message: "Data not found."
+            });
+
+        if (existingData.status === "resolved")
+            return res.status(401).json({
+                type: "error",
+                message: "Query already resolved."
+            });
+
+        let data = await Contact.findByIdAndUpdate(req.params.id, {
+            status: "resolved"
+        }, { new: true });
+
+        if (!data)
+            return res.status(404).json({
+                type: "error",
+                message: "Query did not resolved."
+            });
+
+        res.status(200).json({
+            type: "success",
+            message: "Query resolved."
+        });
+
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({
+            type: "error",
+            message: "Something went wrong."
+        });
+    }
+});
+
+// ROUTE 5 - Delete the contact details with endpoint (DELETE : '/contact/:id')
 router.delete('/:id', fetchUser, async (req, res) => {
     try {
         if (req.user.role !== "admin")
