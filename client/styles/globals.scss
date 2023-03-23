@@ -15,7 +15,7 @@ $support-color: #000000;
     * font-family: 'Fugaz One', sans-serif;
 */
 
-@import url("https://fonts.googleapis.com/css?family=Fugaz+One|Montserrat:400,500,600,900|Playfair+Display:900|Material+Icons");
+@import url("https://fonts.googleapis.com/css?family=Fugaz+One|Montserrat:400,500,600,900|Playfair+Display:900|Material+Icons|Poppins|Roboto");
 
 /* -- Presets & Resets -- */
 /* -- Elements -- */
@@ -74,6 +74,10 @@ body {
   overflow: auto;
   height: 100%;
   color: $support-color;
+}
+
+.admin-font {
+  font-family: "Poppins", sans-serif !important;
 }
 
 html {
@@ -166,11 +170,11 @@ img {
   width: 100%;
 }
 
-.text-justify{
+.text-justify {
   text-align: justify !important;
 }
 
-.link{
+.link {
   text-decoration: none !important;
 }
 
