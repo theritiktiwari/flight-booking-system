@@ -1,9 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { FaCaretLeft } from "react-icons/fa";
 import styles from "@/styles/Search.module.scss";
-const Search = ({ siteName, router }) => {
+const Search = ({ siteName, router, auth }) => {
+
+  useEffect(() => {
+    if (!auth.user) {
+      router.push("/auth/login");
+    }
+  }, [router, auth]);
+
   const [loading, setLoading] = useState(false);
 
   const checkFlight = (e) => {
