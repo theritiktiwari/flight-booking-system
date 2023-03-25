@@ -3,6 +3,8 @@ let xml2json = require('xml2json');
 const axios = require("axios");
 const router = express.Router();
 
+const Flight = require("../model/flights");
+
 router.post("/", async (req, res) => {
     const { from, to, date } = req.body;
 
@@ -37,5 +39,50 @@ router.post("/", async (req, res) => {
         res.json({ message: err });
     }
 });
+
+router.post("/pushFlight", async (req, res) => {
+    try {
+        await Flight.create({
+            flight_data: req.body
+        });
+
+        return res.status(200).json({
+            type: "success",
+            message: "Flight Pushed successfully.",
+        });
+
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({
+            type: "error",
+            message: "Something went wrong.",
+        });
+    }
+});
+
+router.get("/getFlight", async (req, res) => {
+    try {
+        const data = await Flight.find();
+        if (data.length === 0)
+            return res.status(200).json({
+                type: "success",
+                message: "Flight Not found.",
+                data: []
+            });
+
+        return res.status(200).json({
+            type: "success",
+            message: "Flight fetched successfully.",
+            data: data
+        });
+
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({
+            type: "error",
+            message: "Something went wrong.",
+        });
+    }
+})
 
 module.exports = router;
