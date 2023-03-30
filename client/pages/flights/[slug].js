@@ -65,8 +65,8 @@ const Slug = ({ siteName, response, router, auth, tst }) => {
       company: flightDetails[0].FlightLegDetails.MarketingAirline.CompanyShortName,
       price: document.getElementById(`flight_price-${flightId}`).innerText,
       distance: convertMileToKM(flightDetails[0].TotalMiles),
-      arriaval_ap: {
-        city: getCity(flightDetails[0].FLSDepartureCode),
+      arrival_ap: {
+        city: getCity(flightDetails[0].FLSArrivalCode),
         name: flightDetails[0].FLSArrivalName,
         time: findTime(flightDetails[0].FlightLegDetails.ArrivalDateTime),
         terminal: flightDetails[0].FlightLegDetails.ArrivalAirport.Terminal,
