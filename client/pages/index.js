@@ -78,7 +78,7 @@ export default function Home({ tst, key, auth, logout }) {
         };
 
         img.onerror = function (o) {
-          console.log("One of the images didn't load: " + o);
+          // console.log("One of the images didn't load: " + o);
         };
       });
     }

@@ -3,7 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { FaCaretLeft } from "react-icons/fa";
 import styles from "@/styles/Search.module.scss";
-const Search = ({ siteName, router, auth }) => {
+const Search = ({ siteName, router, auth, response }) => {
 
   useEffect(() => {
     if (!auth.user) {
@@ -12,6 +12,18 @@ const Search = ({ siteName, router, auth }) => {
   }, [router, auth]);
 
   const [loading, setLoading] = useState(false);
+  const [airports, setAirports] = useState([]);
+
+  const onSearch = (e) => {
+    setAirports([]);
+    const search = e.target.value;
+    if (search.length >= 2) {
+      const airport = response.data.filter((airport) =>
+        airport.city.toLowerCase().includes(search.toLowerCase()) || airport.airport_code.toLowerCase().includes(search.toLowerCase()) || airport.airport_name.toLowerCase().includes(search.toLowerCase())
+      );
+      setAirports(airport);
+    }
+  }
 
   const checkFlight = (e) => {
     e.preventDefault();
@@ -48,14 +60,40 @@ const Search = ({ siteName, router, auth }) => {
             name="from"
             id="from"
             placeholder="Origin"
+            onChange={onSearch}
           />
+          {airports.length > 0 && (
+            <ul className={styles.airport_list}>
+              {airports.map((airport) => (
+                <li key={airport.id}>
+                  <div>
+                    <p>{airport.city} ({airport.airport_code})</p>
+                    <p>{airport.state_name}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
           <input
             className={styles.input}
             type="text"
             name="to"
             id="to"
             placeholder="Destination"
+            onChange={onSearch}
           />
+          {airports.length > 0 && (
+            <ul className={styles.airport_list}>
+              {airports.map((airport) => (
+                <li key={airport.id}>
+                  <div>
+                    <p>{airport.city} ({airport.airport_code})</p>
+                    <p>{airport.state_name}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
           <input className={styles.input} type="date" name="date" id="date" />
           <fieldset className="style-center layout-col-12 wow fadeIn">
             <button
@@ -72,3 +110,19 @@ const Search = ({ siteName, router, auth }) => {
 };
 
 export default Search;
+
+export async function getServerSideProps(context) {
+  const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/airport`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  let res = await req.json();
+
+  return {
+    props: {
+      response: res,
+    },
+  };
+}
