@@ -1,36 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { FaCaretLeft } from "react-icons/fa";
 import styles from "@/styles/Slug.module.scss";
-const Slug = ({ siteName, response, router }) => {
 
-  // const [d, setD] = useState();
-  // useEffect(() => {
-  // const sendData = async (d) => {
-  //   d.flight = d.flight.filter((flight) => flight.FLSFlightType === "NonStop");
-  //   console.log({ d });
-  //   const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/pushFlight`, {
-  //     method: "POST",
-  //     headers: {
-  //       "Content-Type": "application/json",
-  //     },
-  //     body: JSON.stringify({ flight: d.flight, main: d.main })
-  //   });
-  //   const res = await req.json();
-  //   console.log(res.message);
-  // }
-  // let data = localStorage.getItem("flights");
-  // if (data) {
-  //   setD(JSON.parse(data));
-  // d && sendData(d.data);
-  // }
-  // }, [router]);
-  // response = d && d;
-
-  const flights = response && response.flight.filter((flight) => flight.FLSFlightType === "NonStop");
-
-  console.log({ flights });
+const Slug = ({ siteName, response, router, auth, tst }) => {
+  const flights = response && response.res1.flight.filter((flight) => flight.FLSFlightType === "NonStop");
 
   const findTime = (data) => {
     let date = data.split("T")[0].split("-");
@@ -66,13 +41,107 @@ const Slug = ({ siteName, response, router }) => {
     let minutes = time.split(" ")[2].split("m")[0];
     let totalMinutes = parseInt(hours) * 60 + parseInt(minutes);
     let kmPrice = parseInt(km) * 0.5;
-    // approx price is 5000
     price = totalMinutes * 30 + kmPrice + Math.random(30) * 1000;
-    return `${price.toFixed(0)} INR`;
+    return `${price.toFixed(0)}`;
   }
 
-  const bookFlight = async (e) => {
-    alert("Flight Booked");
+  const getCity = (airport) => {
+    const airportDetails = response.res2.filter((airportDetails) => airportDetails.airport_code === airport);
+    return airportDetails[0].state_name;
+  }
+
+  const initiatePayment = async (e) => {
+    e.preventDefault();
+    const flightId = e.target.id.split("-")[1];
+    const flightDetails = flights.filter((flight) => flight.FlightLegDetails.FLSUUID === flightId);
+
+    const data = {
+      user_id: auth.user._id,
+      name: auth.user.name,
+      email: auth.user.email,
+      flight_id: flightDetails[0].FlightLegDetails.FLSUUID,
+      flight_number: flightDetails[0].FlightLegDetails.MarketingAirline.Code + "-" + flightDetails[0].FlightLegDetails.FlightNumber,
+      flight_time: makeTime(flightDetails[0].TotalFlightTime),
+      company: flightDetails[0].FlightLegDetails.MarketingAirline.CompanyShortName,
+      price: document.getElementById(`flight_price-${flightId}`).innerText,
+      distance: convertMileToKM(flightDetails[0].TotalMiles),
+      arriaval_ap: {
+        city: getCity(flightDetails[0].FLSDepartureCode),
+        name: flightDetails[0].FLSArrivalName,
+        time: findTime(flightDetails[0].FlightLegDetails.ArrivalDateTime),
+        terminal: flightDetails[0].FlightLegDetails.ArrivalAirport.Terminal,
+      },
+      departure_ap: {
+        city: getCity(flightDetails[0].FLSDepartureCode),
+        name: flightDetails[0].FLSDepartureName,
+        time: findTime(flightDetails[0].FlightLegDetails.DepartureDateTime),
+        terminal: flightDetails[0].FlightLegDetails.DepartureAirport.Terminal,
+      }
+    }
+
+    if (data.price <= 0)
+      return res.status(200).json({
+        type: "error",
+        message: "Price cannot be less than or equal to 0"
+      })
+
+    const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/payment/pre`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const res = await req.json();
+
+    if (res.type === "success") {
+
+      var options = {
+        key: res.key, // Enter the Key ID generated from the Dashboard
+        amount: res.data.amount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+        currency: "INR",
+        name: "Let's Fly", //your business name
+        description: "Flight Booking",
+        order_id: res.data.id, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+        // callback_url: `${process.env.NEXT_PUBLIC_API_URL}/api/payment/post`,
+        handler: async (resp) => {
+          const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/payment/post`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              razorpay_payment_id: resp.razorpay_payment_id,
+              razorpay_order_id: resp.razorpay_order_id,
+              razorpay_signature: resp.razorpay_signature,
+            }),
+          });
+
+          const res = await req.json();
+          router.push(`/booking?id=${res.data}`);
+        },
+        prefill: {
+          name: auth.user.name || "User",
+          email: auth.user.email || "user@mail.com",
+          contact: "9999999999"
+        },
+        theme: {
+          color: "#ff7800"
+        }
+      };
+      const razor = new window.Razorpay(options);
+      razor.open();
+      razor.on('payment.failed', function (response) {
+        alert(response.error.code);
+        alert(response.error.description);
+        alert(response.error.source);
+        alert(response.error.step);
+        alert(response.error.reason);
+        alert(response.error.metadata.order_id);
+        alert(response.error.metadata.payment_id);
+      });
+    }
   }
 
   return (
@@ -95,13 +164,13 @@ const Slug = ({ siteName, response, router }) => {
             key={flight.FlightLegDetails.FLSUUID}
           >
             <div className={styles.container}>
-              <div className={styles.trip_card}>
+              <div className={styles.trip_card} style={{ overflow: "scroll" }}>
                 <div className={styles.trip_title}>
                   <div className={styles.title}>
-                    {flight.FLSDepartureCode} to {flight.FLSArrivalCode} ({flight.FlightLegDetails.MarketingAirline.Code}-{flight.FlightLegDetails.FlightNumber})
+                    {getCity(flight.FLSDepartureCode)} ({flight.FLSDepartureCode}) to {getCity(flight.FLSArrivalCode)} ({flight.FLSArrivalCode}) ({flight.FlightLegDetails.MarketingAirline.Code}-{flight.FlightLegDetails.FlightNumber}) | {flight.FlightLegDetails.MarketingAirline.CompanyShortName}
                   </div>
                   <div className={styles.pnr}>
-                    {setPrice(makeTime(flight.TotalFlightTime), convertMileToKM(flight.TotalMiles))}
+                    <span id={`flight_price-${flight.FlightLegDetails.FLSUUID}`}>{setPrice(makeTime(flight.TotalFlightTime), convertMileToKM(flight.TotalMiles))}</span> INR
                   </div>
                 </div>
 
@@ -110,6 +179,8 @@ const Slug = ({ siteName, response, router }) => {
                   <div className={styles.city_to_city}>
                     <span className={styles.full_name}>
                       {flight.FLSDepartureName}
+                      <br />
+                      Terminal: {flight.FlightLegDetails.DepartureAirport.Terminal}
                     </span>
                     <div className={styles.plane_line}>
                       <i className="far fa-xs fa-dot-circle"></i>
@@ -123,6 +194,8 @@ const Slug = ({ siteName, response, router }) => {
                     </div>
                     <span className={styles.full_name}>
                       {flight.FLSArrivalName}
+                      <br />
+                      Terminal: {flight.FlightLegDetails.DepartureAirport.Terminal}
                     </span>
                   </div>
 
@@ -145,8 +218,8 @@ const Slug = ({ siteName, response, router }) => {
                   </div>
 
                   <div className={styles.trip_controls}>
-                    <div className={styles.button}>
-                      <span onClick={bookFlight}>Book Flight</span>
+                    <div className={styles.button} onClick={initiatePayment} id={`book-${flight.FlightLegDetails.FLSUUID}`}>
+                      Book Flight
                     </div>
                   </div>
 
@@ -179,7 +252,7 @@ export async function getServerSideProps(context) {
     }
 
   // const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/flight`, {
-  const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/flight/getFlight`, {
+  const req1 = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/flight/getFlight`, {
     // method: "POST",
     method: "GET",
     headers: {
@@ -191,12 +264,21 @@ export async function getServerSideProps(context) {
     //   date,
     // }),
   });
-  let res = await req.json();
-  res = res.data[0].flight_data;
+  let res1 = await req1.json();
+  res1 = res1.data[0].flight_data;
+
+  const req2 = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/airport`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  let res2 = await req2.json();
+  res2 = res2.data;
 
   return {
     props: {
-      response: res,
+      response: { res1, res2 },
     },
   };
 }
