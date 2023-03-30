@@ -9,7 +9,6 @@ export default function Index({ response, siteName, auth, router, logout, tst })
 
     const deleteData = async (e) => {
         const id = e.target.id.split("-")[1];
-        console.log(response.token);
         if (confirm("Are you sure, you want to delete this user ?")) {
             const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/delete/${id}`, {
                 method: "DELETE",
