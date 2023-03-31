@@ -124,7 +124,6 @@ const Slug = ({ siteName, response, router, auth, tst }) => {
         prefill: {
           name: auth.user.name || "User",
           email: auth.user.email || "user@mail.com",
-          contact: "9999999999"
         },
         theme: {
           color: "#ff7800"
