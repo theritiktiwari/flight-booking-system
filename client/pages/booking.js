@@ -1,8 +1,21 @@
 import React from 'react';
+import Link from 'next/link';
+import Head from 'next/head';
+import { FaCaretLeft } from "react-icons/fa";
 
-const Booking = ({ response }) => {
+const Booking = ({ response, siteName }) => {
     return (
         <>
+            <Head>
+                <title>{`Booking | ${siteName}`}</title>
+            </Head>
+            <div className="back-to-home">
+                <Link href={"/"} legacyBehavior>
+                    <a>
+                        <FaCaretLeft /> BACK
+                    </a>
+                </Link>
+            </div>
             <h1>Booking Status</h1>
             <p>{response.found ? "Successfull" : "Failed"}</p>
         </>
