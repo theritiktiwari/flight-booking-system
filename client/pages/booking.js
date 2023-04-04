@@ -1,23 +1,22 @@
 import React from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
-import { FaCaretLeft } from "react-icons/fa";
 
 const Booking = ({ response, siteName }) => {
     return (
         <>
             <Head>
-                <title>{`Booking | ${siteName}`}</title>
+                <title>{`Status | ${siteName}`}</title>
             </Head>
-            <div className="back-to-home">
-                <Link href={"/"} legacyBehavior>
-                    <a>
-                        <FaCaretLeft /> BACK
-                    </a>
-                </Link>
+
+            <div className="uk-container uk-margin-large-top uk-flex uk-flex-column uk-flex-middle uk-flex-center">
+                <h2 className='uk-text-uppercase uk-text-center'>Booking Status</h2>
+                <h5 className={`uk-text-center ${response.found ? 'uk-text-success' : 'uk-text-danger'} uk-text-uppercase`}>{response.found ? "Successfull" : "Failed"}</h5>
+                <div className="uk-margin-top">
+                    <Link href="/" legacyBehavior><a className="uk-button uk-button-default uk-margin-small-right">Home</a></Link>
+                    <Link href="/user/booking" legacyBehavior><a className="uk-button uk-button-default uk-button-other">Bookings</a></Link>
+                </div>
             </div>
-            <h1>Booking Status</h1>
-            <p>{response.found ? "Successfull" : "Failed"}</p>
         </>
     )
 }

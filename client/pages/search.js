@@ -62,7 +62,7 @@ const Search = ({ siteName, router, auth, response }) => {
             placeholder="Origin"
             onChange={onSearch}
           />
-          {airports.length > 0 && (
+          {/* {airports.length > 0 && (
             <ul className={styles.airport_list}>
               {airports.map((airport) => (
                 <li key={airport.id}>
@@ -73,7 +73,7 @@ const Search = ({ siteName, router, auth, response }) => {
                 </li>
               ))}
             </ul>
-          )}
+          )} */}
           <input
             className={styles.input}
             type="text"
@@ -82,7 +82,7 @@ const Search = ({ siteName, router, auth, response }) => {
             placeholder="Destination"
             onChange={onSearch}
           />
-          {airports.length > 0 && (
+          {/* {airports.length > 0 && (
             <ul className={styles.airport_list}>
               {airports.map((airport) => (
                 <li key={airport.id}>
@@ -93,7 +93,7 @@ const Search = ({ siteName, router, auth, response }) => {
                 </li>
               ))}
             </ul>
-          )}
+          )} */}
           <input className={styles.input} type="date" name="date" id="date" />
           <fieldset className="style-center layout-col-12 wow fadeIn">
             <button
