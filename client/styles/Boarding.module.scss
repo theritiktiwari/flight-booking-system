@@ -45,8 +45,10 @@
 
 .boarding_pass header .logo {
     float: left;
-    width: 104px;
-    height: 31px;
+    height: 30px;
+    font-weight: bold;
+    color: #ececec;
+    font-size: 2rem;
 }
 
 .boarding_pass header .flight {
