@@ -1,11 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Navbar from '@/Components/admin/Navbar';
+import Head from 'next/head';
 
-export default function Index({ response, siteName, auth, router, logout, tst }) {
-    useEffect(() => {
-        if ((auth.user && auth.user.role !== "admin") || !auth.user)
-            router.push("/auth/login");
-    }, [router, auth]);
+export default function Index({ response, siteName, router, logout, tst }) {
 
     const updateData = async (e) => {
         e.preventDefault();
@@ -47,6 +44,9 @@ export default function Index({ response, siteName, auth, router, logout, tst })
 
     return (
         <>
+            <Head>
+                <title>{`Queries • Admin | ${siteName}`}</title>
+            </Head>
             <Navbar siteName={siteName} logout={logout} />
             <div className="uk-section uk-margin-remove-top uk-padding-remove-top events admin-font">
                 <div className="uk-container">
@@ -88,7 +88,33 @@ export default function Index({ response, siteName, auth, router, logout, tst })
 
 
 export async function getServerSideProps(context) {
-    const token = context.req.cookies["aviation-user"];
+    const cookies = context.req.headers.cookie;
+    const cookie = cookies && cookies.split(';').map(cookie => cookie.split('=')).reduce((acc, [key, value]) => ({ ...acc, [key.trim()]: decodeURIComponent(value) }), {});
+    const token = cookie && cookie['aviation-user'];
+
+    if (!token)
+        return {
+            redirect: {
+                destination: '/auth/login',
+                permanent: false,
+            },
+        }
+
+    let adminReq = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/getuser`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "auth-token": token
+        }
+    });
+    const adminRes = await adminReq.json();
+    if (adminRes.data.role !== "admin")
+        return {
+            redirect: {
+                destination: '/auth/login',
+                permanent: false,
+            },
+        }
 
     const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/contact`, {
         method: "POST",
