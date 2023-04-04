@@ -5,7 +5,8 @@ import { FaCaretLeft } from "react-icons/fa";
 import styles from "@/styles/Slug.module.scss";
 
 const Slug = ({ siteName, response, router, auth, tst }) => {
-  const flights = response && response.res1.flight.filter((flight) => flight.FLSFlightType === "NonStop");
+  // const flights = response && response.res1.flight.filter((flight) => flight.FLSFlightType === "NonStop");
+  const flights = response && response.res1.data.flight.filter((flight) => flight.FLSFlightType === "NonStop");
 
   const findTime = (data) => {
     let date = data.split("T")[0].split("-");
@@ -66,12 +67,14 @@ const Slug = ({ siteName, response, router, auth, tst }) => {
       price: document.getElementById(`flight_price-${flightId}`).innerText,
       distance: convertMileToKM(flightDetails[0].TotalMiles),
       arrival_ap: {
+        code: flightDetails[0].FLSArrivalCode,
         city: getCity(flightDetails[0].FLSArrivalCode),
         name: flightDetails[0].FLSArrivalName,
         time: findTime(flightDetails[0].FlightLegDetails.ArrivalDateTime),
         terminal: flightDetails[0].FlightLegDetails.ArrivalAirport.Terminal,
       },
       departure_ap: {
+        code: flightDetails[0].FLSDepartureCode,
         city: getCity(flightDetails[0].FLSDepartureCode),
         name: flightDetails[0].FLSDepartureName,
         time: findTime(flightDetails[0].FlightLegDetails.DepartureDateTime),
@@ -250,21 +253,21 @@ export async function getServerSideProps(context) {
       },
     }
 
-  // const req = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/flight`, {
-  const req1 = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/flight/getFlight`, {
-    // method: "POST",
-    method: "GET",
+  const req1 = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/flight`, {
+    // const req1 = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/flight/getFlight`, {
+    method: "POST",
+    // method: "GET",
     headers: {
       "Content-Type": "application/json",
     },
-    // body: JSON.stringify({
-    //   from,
-    //   to,
-    //   date,
-    // }),
+    body: JSON.stringify({
+      from,
+      to,
+      date,
+    }),
   });
   let res1 = await req1.json();
-  res1 = res1.data[0].flight_data;
+  // res1 = res1.data[0].flight_data;
 
   const req2 = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/airport`, {
     method: "GET",
