@@ -35,6 +35,7 @@ export default function Index({ response, siteName, router, logout, tst }) {
                         <thead>
                             <tr>
                                 <th>S.No.</th>
+                                <th>Book By</th>
                                 <th>Booking ID</th>
                                 <th>Trip</th>
                                 <th>Departure</th>
@@ -47,6 +48,7 @@ export default function Index({ response, siteName, router, logout, tst }) {
                             {response.res.data.map((event, index) => {
                                 return <tr key={index}>
                                     <td>{index + 1}</td>
+                                    <td>{event.name}</td>
                                     <td>{event._id}</td>
                                     <td>{event.departure_ap.city} - {event.arrival_ap.city}</td>
                                     <td>{event.departure_ap.time}<br />{event.departure_ap.city} • Terminal - {event.departure_ap.terminal}</td>
