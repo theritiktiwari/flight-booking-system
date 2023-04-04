@@ -74,14 +74,27 @@ body {
   overflow: auto;
   height: 100%;
   color: $support-color;
+  scroll-behavior: smooth;
 }
 
 .admin-font {
   font-family: "Poppins", sans-serif !important;
 }
 
+.uk-button-other{
+  color: $base-color !important;
+  background-color: $primary-color !important;
+  &:hover{
+    border: 1px solid $primary-color !important;
+  }
+}
+
 html {
   overflow: hidden;
+}
+
+a{
+  text-decoration: none !important;
 }
 
 h1,
@@ -220,8 +233,7 @@ label {
   }
 }
 
-input,
-textarea {
+.input{
   color: rgba(255, 255, 255, 0.7);
   transition: all 0.2s ease;
   padding: 0.5em 1.34em;
