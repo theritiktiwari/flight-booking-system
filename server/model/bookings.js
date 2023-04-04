@@ -54,6 +54,10 @@ const bookingSchema = new Schema({
     },
     arrival_ap: {
         type: Object,
+        code: {
+            type: String,
+            required: true,
+        },
         city: {
             type: String,
             required: true,
@@ -73,6 +77,10 @@ const bookingSchema = new Schema({
     },
     departure_ap: {
         type: Object,
+        code: {
+            type: String,
+            required: true,
+        },
         city: {
             type: String,
             required: true,
