@@ -29,27 +29,23 @@ const Contact = ({ tst }) => {
     }
     return (
         <>
-            <article className="layout-contain-small">
-                <h3
-                    className="style-bold style-uppercase layer-title style-center style-pink wow fadeIn"
-                >
-                    CONTACT <span className="style-white">US.</span>
-                </h3>
+            <article className="layout-contain-small" id='contact'>
+                <h3 className="style-bold style-uppercase layer-title style-center style-pink wow fadeIn">CONTACT <span className="style-white">US.</span></h3>
                 <form onSubmit={contact_us}>
                     <fieldset className="wow fadeIn">
-                        <input type="text" name="name" id="name" required />
+                        <input className='input' type="text" name="name" id="name" required />
                         <label htmlFor="name">Name *</label>
                     </fieldset>
                     <fieldset className="wow fadeIn">
-                        <input type="email" name="email" id="email" required />
+                        <input className='input' type="email" name="email" id="email" required />
                         <label htmlFor="name">Email *</label>
                     </fieldset>
                     <fieldset className="wow fadeIn">
-                        <input type="text" name="subject" id="subject" required />
+                        <input className='input' type="text" name="subject" id="subject" required />
                         <label htmlFor="subject">Subject *</label>
                     </fieldset>
                     <fieldset className="wow fadeIn">
-                        <textarea name="message" id="message" required />
+                        <textarea className='input' name="message" id="message" required />
                         <label htmlFor="message">Message *</label>
                     </fieldset>
                     <fieldset className="style-center layout-col-12 wow fadeIn">
