@@ -1,14 +1,16 @@
 const mongoose = require('mongoose');
 
 // Connect to the database
-const connectDB = () => {
+const connectDB = async () => {
     try {
-        mongoose.connect(process.env.DATABASE_URI, (err) => {
-            if (err)
-                return console.log(err);
+        const connection = await mongoose.connect(process.env.DATABASE_URI);
 
-            console.log("Database Connected!");
-        });
+        if (!connection) {
+            console.log('Error connecting to the database');
+        }
+
+        console.log(`MongoDB connected: ${connection.connection.host}`);
+
     } catch (err) {
         console.log(err);
     }
