@@ -32,7 +32,7 @@ const Register = ({ tst, siteName, router }) => {
                 email,
                 password,
                 confirmPassword,
-                verification_url: `${process.env.}/auth/verify`,
+                verification_url: `${process.env.NEXT_PUBLIC_URL}/auth/verify`,
             }),
         });
 

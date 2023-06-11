@@ -28,7 +28,7 @@ const Reset = ({ siteName, tst, router }) => {
                 },
                 body: JSON.stringify({
                     email,
-                    url: `${process.env.}/auth/resetpassword`
+                    url: `${process.env.NEXT_PUBLIC_URL}/auth/resetpassword`
                 })
             });
             const res = await data.json();
