@@ -66,35 +66,23 @@ const Register = ({ tst, siteName, router }) => {
 
             <div className={styles.form_wrap}>
                 <div className={styles.form}>
-                    <p>Register</p>
-                    <form className={styles.login} onSubmit={handleSubmit}>
-                        <input
-                            className={styles.input}
-                            type="text"
-                            name="name"
-                            placeholder="Name"
-                        />
-                        <input
-                            className={styles.input}
-                            type="email"
-                            name="email"
-                            placeholder="Email"
-                            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
-                        />
-                        <input
-                            className={styles.input}
-                            type="password"
-                            name="password"
-                            placeholder="Password"
-                        />
-
-                        <input
-                            className={styles.input}
-                            type="password"
-                            name="confirmPassword"
-                            placeholder="Confirm Password"
-                        />
-                        <button className={`${styles.button} ${loading && "btn-disabled"}`}>{loading ? "Processing..." : "Register"}</button>
+                    <form onSubmit={handleSubmit} className="uk-width-medium">
+                        <fieldset class="uk-fieldset">
+                            <legend class="uk-legend">Register</legend>
+                            <div class="uk-margin">
+                                <input class="uk-input" type="text" name="name" placeholder="Name" />
+                            </div>
+                            <div class="uk-margin">
+                                <input class="uk-input" type="email" name="email" placeholder="Email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" />
+                            </div>
+                            <div class="uk-margin">
+                                <input className="uk-input" type="password" name="password" placeholder="Password" />
+                            </div>
+                            <div class="uk-margin">
+                                <input className="uk-input" type="password" name="confirmPassword" placeholder="Confirm Password" />
+                            </div>
+                            <button className={`${loading && "btn-disabled"} uk-width-full uk-margin-bottom uk-button uk-button-other`}>{loading ? "Processing..." : "Register"}</button>
+                        </fieldset>
                     </form>
                     <p>Already a member? <Link href={"/auth/login"}>Login</Link></p>
                 </div>

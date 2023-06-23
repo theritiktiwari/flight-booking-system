@@ -64,21 +64,17 @@ function Login({ tst, siteName, router }) {
 
             <div className={styles.form_wrap}>
                 <div className={styles.form}>
-                    <p>Welcome</p>
-                    <form className={styles.login} onSubmit={handleSubmit}>
-                        <input
-                            className={styles.input}
-                            type="email"
-                            placeholder="Email"
-                            name="email"
-                        />
-                        <input
-                            className={styles.input}
-                            type="password"
-                            name="password"
-                            placeholder="Password"
-                        />
-                        <button className={`${styles.button} ${loading && "btn-disabled"}`}>{loading ? "Processing..." : "Login"}</button>
+                    <form onSubmit={handleSubmit} className="uk-width-medium">
+                        <fieldset class="uk-fieldset">
+                            <legend class="uk-legend">Welcome</legend>
+                            <div class="uk-margin">
+                                <input class="uk-input" type="email" name="email" placeholder="Email" aria-label="Email" />
+                            </div>
+                            <div class="uk-margin">
+                                <input className="uk-input" type="password" name="password" placeholder="Password" />
+                            </div>
+                            <button className={`${loading && "btn-disabled"} uk-width-full uk-margin-bottom uk-button uk-button-other`}>{loading ? "Processing..." : "Login"}</button>
+                        </fieldset>
                     </form>
                     <p>Not a member? <Link href={"/auth/register"}>Register</Link></p>
                     <Link href={"/auth/reset"}>Forgot Password ?</Link>
