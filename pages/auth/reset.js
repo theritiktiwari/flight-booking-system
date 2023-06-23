@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react'
+import styles from "@/styles/Register.module.scss";
 import Head from 'next/head';
 import Link from 'next/link';
 import { FaCaretLeft } from 'react-icons/fa';
 
 const Reset = ({ siteName, tst, router }) => {
-    const [email, setEmail] = useState();
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -12,14 +12,10 @@ const Reset = ({ siteName, tst, router }) => {
             router.push("/");
     }, [router]);
 
-    const handleChange = (e) => {
-        if (e.target.name === "email")
-            setEmail(e.target.value);
-    }
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
+        const email = e.target.email.value;
         if (email) {
             const data = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/auth/reset`, {
                 method: "POST",
@@ -54,19 +50,20 @@ const Reset = ({ siteName, tst, router }) => {
                 <Link href={"/"} legacyBehavior><a><FaCaretLeft /> HOME</a></Link>
             </div>
 
-            <section className='d-flex justify-content-center align-items-center mt-4 pt-4'>
-                <form className='form container form-container glass-effect' onSubmit={handleSubmit} method="POST">
-                    <h2 className='fw-bold mb-4 radiantText text-center fs-1 text-uppercase'>Reset your Password</h2>
-                    <div className="mb-3">
-                        {/* <label htmlFor="email" className="form-label">Email address</label> */}
-                        <input type="email" className="form-control" value={email} onChange={handleChange} placeholder='dummy@email.com' id="email" name='email' aria-describedby="emailHelp" style={{ textTransform: "lowercase" }} />
-                    </div>
-                    <button type="submit" disabled={loading && true} className="btn radiantButton mt-2 w-100">{loading ? "Processing..." : "Reset Now"}</button>
-                    <div className="d-flex justify-content-end align-items-center mt-3">
-                        <Link href={"/auth/login"} legacyBehavior><a className='text-secondary'>Back to Login ?</a></Link>
-                    </div>
-                </form>
-            </section>
+            <div className={styles.form_wrap}>
+                <div className={styles.form}>
+                    <form onSubmit={handleSubmit} className="uk-width-medium">
+                        <fieldset class="uk-fieldset">
+                            <legend class="uk-legend">Reset Password</legend>
+                            <div class="uk-margin">
+                                <input class="uk-input" type="email" name="email" placeholder="Email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" />
+                            </div>
+                            <button className={`${loading && "btn-disabled"} uk-width-full uk-margin-bottom uk-button uk-button-other`}>{loading ? "Processing..." : "Reset Now"}</button>
+                        </fieldset>
+                    </form>
+                    <Link href={"/auth/login"}>Back to Login ?</Link>
+                </div>
+            </div>
         </>
     )
 }

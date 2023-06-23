@@ -81,19 +81,25 @@ body {
   font-family: "Poppins", sans-serif !important;
 }
 
-.uk-button-other{
+.uk-button-other {
   color: $base-color !important;
   background-color: $primary-color !important;
-  &:hover{
-    border: 1px solid $primary-color !important;
-  }
+  border: 1px solid $primary-color !important;
+}
+.uk-input {
+  border: 0px !important;
+  border-bottom: 1px solid $primary-color !important;
+  border-radius: 0px !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 html {
   overflow: hidden;
 }
 
-a{
+a {
   text-decoration: none !important;
 }
 
@@ -233,7 +239,7 @@ label {
   }
 }
 
-.input{
+.input {
   color: rgba(255, 255, 255, 0.7);
   transition: all 0.2s ease;
   padding: 0.5em 1.34em;
