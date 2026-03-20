@@ -22,7 +22,7 @@
     "jquery": "^3.7.0",
     "jsonwebtoken": "^9.0.0",
     "mongoose": "^7.2.3",
-    "next": "13.1.6",
+    "next": "15.5.14",
     "nodemailer": "^6.9.3",
     "nodemon": "^2.0.22",
     "razorpay": "^2.8.6",
